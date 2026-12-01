@@ -147,7 +147,8 @@ workflow PHYLOPHOENIX {
         //metadata check for correct columns in metadata file if provided - do they match they sample names in the samplesheet?
 
         // Compute BUSCO boolean
-        project_files_ch = CREATE_INPUT_CHANNELS.out.griphin_tsv_ch.map{ meta, summary_line -> summary_line.readLines().first().contains('BUSCO')}.collect().unique()
+        project_files_ch = CREATE_INPUT_CHANNELS.out.griphin_tsv_ch.map { meta, summary_line -> summary_line.readLines().first().contains('BUSCO') }.collect().map { flags -> flags.unique() }
+
 
         has_busco_ch = project_files_ch.map{ it -> 
             if (it.size() > 1) {
